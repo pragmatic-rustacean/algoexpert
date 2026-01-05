@@ -1,6 +1,8 @@
 use super::stack::Stack;
 
-pub(crate) fn matching_brackets(par: &str) -> bool {
+// Application A: Matching Parenthesis.
+
+pub(self) fn matching_brackets(par: &str) -> bool {
     let mut parens_chars: Vec<char> = Vec::new();
     for parenthesis in par.chars() {
         parens_chars.push(parenthesis);
@@ -28,14 +30,14 @@ pub(crate) fn matching_brackets(par: &str) -> bool {
     is_match && stack.is_empty()
 }
 
-pub(super) fn check_paren_match(open: char, close: char) -> bool {
+pub(self) fn check_paren_match(open: char, close: char) -> bool {
     let openers = "({[";
     let closers = ")}]";
 
     openers.find(open) == closers.find(close)
 }
 
-pub(crate) fn matching_all_brackets(bracket: &str) -> bool {
+pub(self) fn matching_all_brackets(bracket: &str) -> bool {
     let mut bracket_chars: Vec<char> = Vec::new();
 
     for brah in bracket.chars() {
@@ -98,4 +100,30 @@ pub(crate) fn test() {
         "The results are as follows: (e and f) -> {} and {}",
         res_e, res_f
     );
+}
+
+// Application B: Converting Decimal Numbers into Binary.
+
+pub(self) fn binary_conversion(mut decimal: u32) -> String {
+    let mut reminders: Stack<_> = Stack::new();
+    while decimal > 0 {
+        let rem = decimal % 2;
+        reminders.push(rem);
+
+        decimal /= 2
+    }
+
+    let mut bin_string = "".to_string();
+    while !reminders.is_empty() {
+        let mut rem = reminders.pop().unwrap().to_string();
+        bin_string += &rem;
+    }
+
+    bin_string
+}
+
+pub(crate) fn test_binary() {
+    let mut dec = 301;
+    let bin = binary_conversion(dec);
+    println!("The conversion from : decimal {dec} to binary {bin}");
 }
