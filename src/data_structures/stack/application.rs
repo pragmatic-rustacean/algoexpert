@@ -51,18 +51,18 @@ pub(crate) fn matching_all_brackets(bracket: &str) -> bool {
 
         if '(' == brah_char || '{' == brah_char || '[' == brah_char {
             stack.push(brah_char);
-        } else {
+        }
+        if ')' == brah_char || '}' == brah_char || ']' == brah_char {
             if stack.is_empty() {
-                is_a_match = false;
+                is_a_match = false
             } else {
                 let top = stack.pop().unwrap();
-                // Determine if match
                 if !check_paren_match(top, brah_char) {
-                    is_a_match = false
+                    is_a_match = false;
                 }
             }
         }
-
+        // Skipped all the other letters or numbers or ..
         index += 1
     }
 
