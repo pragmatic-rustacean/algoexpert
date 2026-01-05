@@ -6,14 +6,14 @@ pub(crate) struct Stack<T> {
     pub(crate) data: Vec<T>,
 }
 
-pub(self) struct IntoIter<T> {
-    stack: Stack<T>,
+pub(crate) struct IntoIter<T> {
+    pub(crate) stack: Stack<T>,
 }
-pub(self) struct Iter<'a, T> {
-    stack: Vec<&'a T>,
+pub(crate) struct Iter<'a, T> {
+    pub(crate) stack: Vec<&'a T>,
 }
-pub(self) struct IterMut<'a, T> {
-    stack: Vec<&'a mut T>,
+pub(crate) struct IterMut<'a, T> {
+    pub(crate) stack: Vec<&'a mut T>,
 }
 
 impl<'a, T> Iterator for Iter<'a, T>
