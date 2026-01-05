@@ -104,10 +104,13 @@ pub(crate) fn test() {
 
 // Application B: Converting Decimal Numbers into Binary.
 
-pub(self) fn binary_conversion(mut decimal: u32) -> String {
+pub(self) fn conversion(mut decimal: u32, base: u32) -> String {
     let mut reminders: Stack<_> = Stack::new();
+    let digit = [
+        '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F',
+    ];
     while decimal > 0 {
-        let rem = decimal % 2;
+        let rem = decimal % base;
         reminders.push(rem);
 
         decimal /= 2
@@ -115,8 +118,8 @@ pub(self) fn binary_conversion(mut decimal: u32) -> String {
 
     let mut bin_string = "".to_string();
     while !reminders.is_empty() {
-        let mut rem = reminders.pop().unwrap().to_string();
-        bin_string += &rem;
+        let mut rem = reminders.pop().unwrap() as usize;
+        bin_string += &digit[rem].to_string();
     }
 
     bin_string
@@ -124,6 +127,7 @@ pub(self) fn binary_conversion(mut decimal: u32) -> String {
 
 pub(crate) fn test_binary() {
     let mut dec = 301;
-    let bin = binary_conversion(dec);
-    println!("The conversion from : decimal {dec} to binary {bin}");
+    let bin = conversion(dec, 2);
+    let hex = conversion(dec, 16);
+    println!("The conversion from : decimal {dec} = binary {bin} = hexadecimal {hex}");
 }
