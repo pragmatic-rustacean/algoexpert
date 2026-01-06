@@ -3,7 +3,7 @@
 use std::fmt::Debug;
 
 #[derive(Debug)]
-pub(crate) struct Kyue<T> {
+pub(crate) struct JimQue<T> {
     pub(crate) capacity: usize,
     pub(crate) data: Vec<T>,
 }
@@ -20,10 +20,10 @@ pub(crate) struct IterMut<'a, T> {
 
 #[derive(Debug)]
 pub(crate) struct IntoIter<T> {
-    pub(crate) queue: Kyue<T>,
+    pub(crate) queue: JimQue<T>,
 }
 
-impl<T> Kyue<T> {
+impl<T> JimQue<T> {
     pub(super) fn new(size: usize) -> Self {
         Self {
             capacity: size,

@@ -1,7 +1,7 @@
-use crate::data_structures::queue::queue::Kyue;
+use crate::data_structures::queue::queue::JimQue;
 
 pub(crate) fn basic() {
-    let mut queue = Kyue::new(4);
+    let mut queue = JimQue::new(4);
     let _ = queue.enqueue(1);
     let _ = queue.enqueue(2);
     let _ = queue.enqueue(3);
@@ -24,12 +24,12 @@ pub(crate) fn basic() {
 }
 
 pub(crate) fn hot_potatoe_game<'a>(names: &'a [&str], num: usize) -> &'a str {
-    let mut queue = Kyue::new(names.len());
+    let mut queue = JimQue::new(names.len());
     for name in names {
         let _ = queue.enqueue(*name);
     }
     println!("Queue: {:#?}", queue);
-    while queue.len() >= names.len() + 1 {
+    while queue.len() > 1 {
         todo!("Fix the while condition");
         for _ in 0..num {
             let name = queue.dequeue();
