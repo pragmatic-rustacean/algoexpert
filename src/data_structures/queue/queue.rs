@@ -1,5 +1,7 @@
 #![allow(unused)]
 
+use std::fmt::Debug;
+
 #[derive(Debug)]
 pub(crate) struct Kyue<T> {
     pub(crate) capacity: usize,
@@ -22,7 +24,7 @@ pub(crate) struct IntoIter<T> {
 }
 
 impl<T> Kyue<T> {
-    fn new(size: usize) -> Self {
+    pub(super) fn new(size: usize) -> Self {
         Self {
             capacity: size,
             data: Vec::new(),
@@ -36,6 +38,9 @@ impl<T> Kyue<T> {
     }
     pub(super) fn is_full(&self) -> bool {
         self.len() == self.capacity
+    }
+    pub(super) fn size(&self) -> usize {
+        self.capacity
     }
     pub(super) fn clear(&mut self) {
         self.data = Vec::with_capacity(self.capacity);
